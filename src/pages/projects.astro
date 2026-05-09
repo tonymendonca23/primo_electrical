@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { PROJECTS } from '../data/content';
+
+const categories = ['All', ...Array.from(new Set(PROJECTS.map(p => p.category)))];
+---
+
+<Layout
+  title="Projects Portfolio | Primo's Air Conditioning & Electrical Service – Guyana"
+  description="Browse Primo's completed AC, electrical, and camera installation projects across Georgetown, Guyana — residential, commercial, and security installations."
+>
+  <Navigation />
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container relative z-10 text-center">
+      <nav class="breadcrumb justify-center" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color: rgba(255,255,255,0.5);">Projects</span>
+      </nav>
+      <h1 class="display-font font-black text-white mb-4" style="font-size: clamp(2.2rem, 5vw, 3.5rem); line-height:1.1;">
+        Our <span class="text-gradient">Completed Projects</span>
+      </h1>
+      <p class="text-gray-300 text-lg max-w-xl mx-auto text-center">
+        Real jobs, real results. Browse our portfolio of electrical projects across Guyana.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter + Projects Grid -->
+  <section class="section" style="background: var(--color-off-white);">
+    <div class="container">
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-3 justify-center mb-12 reveal">
+        {categories.map(cat => (
+          <button
+            class="filter-btn btn display-font font-bold"
+            data-category={cat}
+            style="padding: 9px 20px; font-size: 0.8rem; background: white; color: var(--color-navy); border: 2px solid var(--color-gray-200);"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+        {PROJECTS.map((project, i) => (
+          <div
+            class="project-card card reveal group"
+            data-category={project.category}
+            style={`animation-delay: ${i * 0.08}s`}
+          >
+            <!-- Image placeholder -->
+            <div class="h-52 relative overflow-hidden"
+              style="background: linear-gradient(135deg, var(--color-navy-dark), var(--color-navy));">
+              <div class="absolute inset-0 grid-pattern opacity-30 pointer-events-none"></div>
+              <!-- Centered icon -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="opacity:0.12;">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white"/>
+                </svg>
+              </div>
+              <!-- Hover overlay -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style="background: rgba(245,166,35,0.2);">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center"
+                  style="background: var(--color-gold);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--color-navy-dark);" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6 M15 3h6v6 M10 14L21 3"/>
+                  </svg>
+                </div>
+              </div>
+              <!-- Category badge -->
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 text-xs font-bold display-font rounded-full"
+                  style="background: var(--color-gold); color: var(--color-navy-dark);">
+                  {project.category}
+                </span>
+              </div>
+              <div class="absolute top-4 right-4 text-xs font-semibold px-2.5 py-1 rounded-full"
+                style="background: rgba(0,0,0,0.4); color: rgba(255,255,255,0.8);">{project.year}</div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-bold text-xl display-font mb-2" style="color:var(--color-navy-dark);">{project.title}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-4">{project.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {project.tags.map(tag => (
+                  <span class="px-2.5 py-1 text-xs font-semibold rounded-md display-font"
+                    style="background: rgba(27,42,74,0.07); color: var(--color-navy);">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty state (hidden by default) -->
+      <div id="no-results" class="hidden text-center py-20">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4" style="color:var(--color-gray-400);" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <p class="text-gray-400 font-semibold">No projects in this category yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section class="section-sm" style="background: var(--color-navy);">
+    <div class="container">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {[
+          { n: "800+", l: "Projects Completed" },
+          { n: "15+",  l: "Years Experience"   },
+          { n: "100%", l: "Licensed & Insured"  },
+          { n: "24/7", l: "Emergency Available" },
+        ].map((s, i) => (
+          <div class="reveal" style={`animation-delay: ${i * 0.1}s`}>
+            <div class="stat-number">{s.n}</div>
+            <div class="text-xs text-gray-400 display-font font-semibold tracking-wide uppercase mt-2">{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-sm" style="background: var(--color-off-white);">
+    <div class="container text-center reveal">
+      <h2 class="section-title mb-4">Want a Project Like These?</h2>
+      <p class="section-subtitle mx-auto text-center mb-8">Get in touch today and let's discuss your electrical project.</p>
+      <a href="/contact" class="btn btn-primary text-base">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .filter-btn.active {
+    background: var(--color-navy-dark) !important;
+    color: var(--color-gold) !important;
+    border-color: var(--color-navy-dark) !important;
+  }
+  .project-card.hidden-card {
+    display: none;
+  }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  const noResults = document.getElementById('no-results');
+
+  // Set "All" as active by default
+  filterBtns[0]?.classList.add('active');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.category ?? 'All';
+
+      // Update active button
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Filter cards
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const cardCat = card.dataset.category ?? '';
+        if (category === 'All' || cardCat === category) {
+          card.classList.remove('hidden-card');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden-card');
+        }
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      }
+    });
+  });
+</script>

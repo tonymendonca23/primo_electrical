@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { SERVICES, SERVICE_ICONS } from '../data/content';
+
+const processSteps = [
+  { step: "01", title: "Contact Us",      desc: "Call, email, or fill out our quote form. Tell us about your project." },
+  { step: "02", title: "Free Inspection", desc: "We visit your site at no charge to assess the job and identify any issues." },
+  { step: "03", title: "Written Quote",   desc: "Receive a detailed, fixed-price quote with no hidden fees — within 24 hours." },
+  { step: "04", title: "Job Complete",    desc: "We do the work, clean up, and walk you through everything on completion." },
+];
+---
+
+<Layout
+  title="AC & Electrical Services | Primo's – Georgetown, Guyana"
+  description="AC installation, AC repair & maintenance, electrical wiring, panel upgrades, camera installation, and emergency repairs in Georgetown, Guyana. Call Primo's today."
+>
+  <Navigation />
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container relative z-10 text-center">
+      <nav class="breadcrumb justify-center" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color: rgba(255,255,255,0.5);">Services</span>
+      </nav>
+      <h1 class="display-font font-black text-white mb-4" style="font-size: clamp(2.2rem, 5vw, 3.5rem); line-height:1.1;">
+        Our <span class="text-gradient">AC & Electrical Services</span>
+      </h1>
+      <p class="text-gray-300 text-lg max-w-xl mx-auto text-center">
+        From AC maintenance to full electrical fit-outs — Primo's has the expertise for every cooling and power need across Georgetown and beyond.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services Detailed Grid -->
+  <section class="section" style="background: var(--color-off-white);">
+    <div class="container">
+      <div class="text-center mb-14 reveal">
+        <div class="section-badge" style="margin: 0 auto 16px;">What We Offer</div>
+        <h2 class="section-title">Complete Electrical Solutions</h2>
+        <p class="section-subtitle mx-auto text-center">Every service performed by licensed, insured electricians to the highest Guyanese safety standards.</p>
+      </div>
+
+      <div class="space-y-8">
+        {SERVICES.map((service, i) => (
+          <div class={`reveal flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-10 items-center bg-white rounded-2xl overflow-hidden shadow-sm border`}
+            style={`border-color: var(--color-gray-200); animation-delay: ${i * 0.08}s`}>
+
+            <!-- Image / Icon panel -->
+            <div class="lg:w-2/5 h-64 lg:h-auto lg:self-stretch relative overflow-hidden flex items-center justify-center"
+              style="background: linear-gradient(135deg, var(--color-navy-dark), var(--color-navy)); min-height: 280px;">
+              <div class="absolute inset-0 grid-pattern opacity-30 pointer-events-none"></div>
+              <!-- Large icon -->
+              <div class="relative z-10 text-center px-8">
+                <div class="w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-5"
+                  style="background: rgba(245,166,35,0.15); border: 2px solid rgba(245,166,35,0.3);">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-gold);" aria-hidden="true">
+                    <path d={SERVICE_ICONS[service.icon]}/>
+                  </svg>
+                </div>
+                <h3 class="text-white font-black display-font text-xl">{service.title}</h3>
+              </div>
+              <!-- Number -->
+              <div class="absolute top-4 right-4 text-6xl font-black display-font pointer-events-none select-none"
+                style="color: rgba(245,166,35,0.06); line-height:1;">0{i+1}</div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 p-8 lg:p-10">
+              <h3 class="font-black display-font text-2xl mb-3" style="color:var(--color-navy-dark);">{service.title}</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">{service.description}</p>
+
+              <h4 class="font-bold display-font text-sm uppercase tracking-widest mb-4" style="color:var(--color-gold);">What's Included</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8 list-none">
+                {service.features.map(feature => (
+                  <li class="flex items-center gap-3 text-sm text-gray-600">
+                    <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                      style="background: rgba(245,166,35,0.12);">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" style="color:var(--color-gold);" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="/contact" class="btn btn-primary" style="padding: 11px 22px; font-size: 0.875rem;">
+                  Get a Quote
+                </a>
+                <a href="tel:+5922267890" class="btn btn-navy" style="padding: 11px 22px; font-size: 0.875rem;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.11 2.38 2 2 0 012.11.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.3-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                  </svg>
+                  Call Now
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Process -->
+  <section class="section" style="background: var(--color-navy-dark);" class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-pattern opacity-30 pointer-events-none"></div>
+    <div class="container relative">
+      <div class="text-center mb-14 reveal">
+        <div class="section-badge" style="margin: 0 auto 16px;">How It Works</div>
+        <h2 class="section-title-white">Our Simple 4-Step Process</h2>
+        <p class="text-gray-400 max-w-lg mx-auto text-center mt-3">Getting electrical work done shouldn't be complicated. Here's exactly what to expect when you hire us.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Connecting line (desktop) -->
+        <div class="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 pointer-events-none"
+          style="background: linear-gradient(90deg, transparent, var(--color-gold), var(--color-gold), transparent);"></div>
+
+        {processSteps.map((step, i) => (
+          <div class="reveal text-center relative" style={`animation-delay: ${i * 0.1}s`}>
+            <!-- Step number circle -->
+            <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 relative"
+              style="background: var(--color-gold); box-shadow: 0 8px 24px rgba(245,166,35,0.35);">
+              <span class="font-black display-font text-2xl" style="color:var(--color-navy-dark);">{step.step}</span>
+            </div>
+            <h3 class="font-bold text-white display-font text-lg mb-3">{step.title}</h3>
+            <p class="text-sm text-gray-400 leading-relaxed max-w-[200px] mx-auto">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Banner -->
+  <section class="section-sm" style="background: var(--color-red);">
+    <div class="container">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-white text-center md:text-left reveal">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center shrink-0"
+            style="background: rgba(255,255,255,0.2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black display-font text-xl">24/7 Emergency Electrical Service</p>
+            <p class="text-sm opacity-90">Power outage? Sparking outlets? Don't wait — call us now.</p>
+          </div>
+        </div>
+        <a href="tel:+5922267890" class="btn shrink-0"
+          style="background: white; color: var(--color-red); border: none; font-size: 1.05rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.11 2.38 2 2 0 012.11.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.3-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          +592 226-7890
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

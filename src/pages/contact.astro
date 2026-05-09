@@ -1,0 +1,378 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { BUSINESS } from '../data/content';
+
+const faq = [
+  {
+    q: "How quickly can you respond to an emergency?",
+    a: "Our emergency team aims to be on-site within 45–90 minutes anywhere in Georgetown and East/West Bank Demerara. For outlying areas, we'll give you an honest ETA when you call.",
+  },
+  {
+    q: "Are you licensed and insured in Guyana?",
+    a: "Yes. We hold a full Master Electrician license issued by the Guyana Energy Authority (GEA) and carry comprehensive liability and workers' compensation insurance.",
+  },
+  {
+    q: "Do you provide written quotes before starting work?",
+    a: "Absolutely. We provide a detailed, fixed-price written quote before any work begins. You'll know exactly what you're paying — no surprises.",
+  },
+  {
+    q: "Do you work outside of Georgetown?",
+    a: "Yes, we serve clients across Demerara-Mahaica and can travel to other regions for larger commercial or industrial projects. Call us to discuss.",
+  },
+  {
+    q: "How long does a typical residential rewire take?",
+    a: "A standard 3-bedroom home rewire typically takes 3–5 days. Larger homes or more complex jobs may take longer. We'll give you a specific timeline in your quote.",
+  },
+  {
+    q: "Do you handle solar and generator installations?",
+    a: "Yes — we install, connect, and commission both solar PV systems and standby generators, including automatic transfer switches. We also offer annual maintenance contracts.",
+  },
+];
+---
+
+<Layout
+  title="Contact Us | Primo's Air Conditioning & Electrical Service – Georgetown, Guyana"
+  description="Contact Primo's for a free quote, emergency AC or electrical service, or general enquiry. Call +592 643-8882 or fill out our online form."
+>
+  <Navigation />
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container relative z-10 text-center">
+      <nav class="breadcrumb justify-center" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color: rgba(255,255,255,0.5);">Contact</span>
+      </nav>
+      <h1 class="display-font font-black text-white mb-4" style="font-size: clamp(2.2rem, 5vw, 3.5rem); line-height:1.1;">
+        Get in <span class="text-gradient">Touch</span>
+      </h1>
+      <p class="text-gray-300 text-lg max-w-xl mx-auto text-center">
+        Free quotes within 24 hours · Emergency response 24/7 · No obligation, no pressure.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" style="background: var(--color-off-white);">
+    <div class="container">
+      <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+        <!-- Contact Info -->
+        <div class="lg:w-2/5 reveal">
+          <div class="section-badge mb-4">Contact Information</div>
+          <h2 class="section-title mb-6">We'd Love to<br/>Hear From You</h2>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Whether you need a quick price check, have a question about our services, or have an electrical emergency — we're here. Reach out any time.
+          </p>
+
+          <!-- Contact cards -->
+          <div class="space-y-4 mb-8">
+            {[
+              {
+                icon: "M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.11 2.38 2 2 0 012.11.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.3-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z",
+                label: "Phone",
+                value: BUSINESS.phone,
+                href: `tel:${BUSINESS.phoneRaw}`,
+                sub: "24/7 Emergency Line",
+              },
+              {
+                icon: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z M22,6 12,13 2,6",
+                label: "Email",
+                value: BUSINESS.email,
+                href: `mailto:${BUSINESS.email}`,
+                sub: "We reply within 4 hours",
+              },
+              {
+                icon: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z M12 10m-3 0a3 3 0 106 0 3 3 0 10-6 0",
+                label: "Address",
+                value: "45 Main St, Georgetown",
+                href: "https://maps.google.com",
+                sub: "Demerara-Mahaica, Guyana",
+              },
+              {
+                icon: "M12 2a10 10 0 100 20A10 10 0 0012 2zm0 5v5l3 3",
+                label: "Hours",
+                value: "Mon–Sat: 7AM – 6PM",
+                href: null,
+                sub: "Emergency: Available 24/7",
+              },
+            ].map(item => (
+              <div class="flex items-start gap-4 p-5 bg-white rounded-xl border shadow-sm"
+                style="border-color: var(--color-gray-200);">
+                <div class="icon-wrapper shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--color-gold);" aria-hidden="true">
+                    <path d={item.icon}/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold display-font uppercase tracking-widest mb-0.5" style="color:var(--color-gray-400);">{item.label}</p>
+                  {item.href ? (
+                    <a href={item.href} class="font-bold display-font hover:underline" style="color:var(--color-navy-dark);">{item.value}</a>
+                  ) : (
+                    <p class="font-bold display-font" style="color:var(--color-navy-dark);">{item.value}</p>
+                  )}
+                  <p class="text-xs text-gray-400 mt-0.5">{item.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Social -->
+          <div>
+            <p class="text-sm font-bold display-font mb-3" style="color:var(--color-navy-dark);">Follow Us</p>
+            <div class="flex gap-3">
+              {[
+                { label: 'Facebook',  href: '#', d: 'M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z' },
+                { label: 'Instagram', href: '#', d: 'M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 2h11A4.5 4.5 0 0122 6.5v11a4.5 4.5 0 01-4.5 4.5h-11A4.5 4.5 0 012 17.5v-11A4.5 4.5 0 016.5 2z' },
+                { label: 'WhatsApp', href: `https://wa.me/${BUSINESS.phoneRaw}`, d: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' },
+              ].map(s => (
+                <a href={s.href} aria-label={s.label}
+                  class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110"
+                  style="background: var(--color-navy); color: white;"
+                  onmouseenter="this.style.background='var(--color-gold)';this.style.color='var(--color-navy-dark)'"
+                  onmouseleave="this.style.background='var(--color-navy)';this.style.color='white'"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d}/></svg>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Form -->
+        <div class="flex-1 w-full reveal">
+          <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-lg border" style="border-color: var(--color-gray-200);">
+            <div class="mb-8">
+              <h3 class="font-black display-font text-2xl mb-2" style="color:var(--color-navy-dark);">Request a Free Quote</h3>
+              <p class="text-gray-500 text-sm">Fill out the form and we'll get back to you within 2 hours during business hours.</p>
+            </div>
+
+            <form id="contact-form" novalidate>
+              <!-- Name row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label for="first-name" class="form-label">First Name *</label>
+                  <input type="text" id="first-name" name="firstName" class="form-input" placeholder="John" required autocomplete="given-name" />
+                </div>
+                <div>
+                  <label for="last-name" class="form-label">Last Name *</label>
+                  <input type="text" id="last-name" name="lastName" class="form-input" placeholder="Primo" required autocomplete="family-name" />
+                </div>
+              </div>
+
+              <!-- Contact row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label for="email" class="form-label">Email Address *</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required autocomplete="email" />
+                </div>
+                <div>
+                  <label for="phone" class="form-label">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" class="form-input" placeholder="+592 XXX-XXXX" autocomplete="tel" />
+                </div>
+              </div>
+
+              <!-- Service select -->
+              <div class="mb-5">
+                <label for="service" class="form-label">Service Required *</label>
+                <select id="service" name="service" class="form-input" required style="cursor:pointer;">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="residential">Residential Wiring</option>
+                  <option value="commercial">Commercial Electrical</option>
+                  <option value="panel">Panel Upgrade / Repair</option>
+                  <option value="emergency">Emergency Repair</option>
+                  <option value="generator">Generator / Solar Installation</option>
+                  <option value="security">Security & Lighting</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <!-- Location -->
+              <div class="mb-5">
+                <label for="location" class="form-label">Location / Area</label>
+                <input type="text" id="location" name="location" class="form-input" placeholder="e.g. Georgetown, East Bank Demerara…" />
+              </div>
+
+              <!-- Message -->
+              <div class="mb-6">
+                <label for="message" class="form-label">Describe Your Project *</label>
+                <textarea
+                  id="message" name="message" rows="4"
+                  class="form-input resize-none"
+                  placeholder="Tell us what you need. Include any details about your property, timeline, or any problems you're experiencing…"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn btn-primary w-full justify-center text-base" id="submit-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                Send My Request
+              </button>
+
+              <!-- Success message -->
+              <div id="form-success" class="hidden mt-5 p-4 rounded-xl text-center"
+                style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #15803d;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="mx-auto mb-2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <p class="font-bold display-font text-sm">Message sent! We'll be in touch within 2 hours.</p>
+              </div>
+
+              <!-- Error message -->
+              <div id="form-error" class="hidden mt-5 p-4 rounded-xl text-center"
+                style="background: rgba(230,57,70,0.08); border: 1px solid rgba(230,57,70,0.25); color: var(--color-red);">
+                <p class="font-bold display-font text-sm">Please fill in all required fields.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map placeholder -->
+  <section class="relative overflow-hidden" style="height: 340px; background: var(--color-navy);">
+    <div class="absolute inset-0 grid-pattern opacity-30 pointer-events-none"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <div class="text-center reveal">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4" style="color:var(--color-gold);" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <p class="text-white font-bold display-font text-xl mb-1">45 Main Street, Georgetown</p>
+        <p class="text-gray-400 text-sm mb-6">Demerara-Mahaica, Guyana</p>
+        <a href="https://maps.google.com/?q=Georgetown+Guyana"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="font-size: 0.875rem; padding: 10px 20px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--color-off-white);">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <div class="section-badge" style="margin: 0 auto 16px;">FAQs</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          {faq.map((item, i) => (
+            <div class="faq-item bg-white rounded-xl border shadow-sm reveal overflow-hidden"
+              style={`border-color: var(--color-gray-200); animation-delay: ${i * 0.06}s`}>
+              <button
+                class="w-full text-left px-6 py-5 flex items-start justify-between gap-4 cursor-pointer"
+                aria-expanded="false"
+              >
+                <span class="font-bold display-font text-base pr-4" style="color:var(--color-navy-dark);">{item.q}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  class="shrink-0 faq-icon transition-transform duration-300 mt-0.5"
+                  style="color:var(--color-gold);" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-answer px-6 pb-0 overflow-hidden" style="max-height: 0; transition: max-height 0.35s ease, padding 0.35s ease;">
+                <p class="text-gray-600 text-sm leading-relaxed pb-5">{item.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<script>
+  // ─── FAQ accordion ─────────────────────────────────────────
+  document.querySelectorAll('.faq-item button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item    = btn.closest('.faq-item') as HTMLElement;
+      const answer  = item.querySelector('.faq-answer') as HTMLElement;
+      const icon    = btn.querySelector('.faq-icon') as SVGElement;
+      const isOpen  = btn.getAttribute('aria-expanded') === 'true';
+
+      // Close all others
+      document.querySelectorAll('.faq-item').forEach(other => {
+        if (other !== item) {
+          const otherBtn    = other.querySelector('button')!;
+          const otherAnswer = other.querySelector('.faq-answer') as HTMLElement;
+          const otherIcon   = other.querySelector('.faq-icon') as SVGElement;
+          otherBtn.setAttribute('aria-expanded', 'false');
+          otherAnswer.style.maxHeight = '0';
+          otherAnswer.style.paddingBottom = '0';
+          otherIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Toggle current
+      if (isOpen) {
+        btn.setAttribute('aria-expanded', 'false');
+        answer.style.maxHeight = '0';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+
+  // ─── Contact form (demo: client-side validation only) ──────
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const successMsg = document.getElementById('form-success')!;
+  const errorMsg   = document.getElementById('form-error')!;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorMsg.classList.add('hidden');
+
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+
+    required.forEach(field => {
+      const input = field as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      if (!input.value.trim()) {
+        input.style.borderColor = 'var(--color-red)';
+        valid = false;
+      } else {
+        input.style.borderColor = '';
+      }
+    });
+
+    if (!valid) {
+      errorMsg.classList.remove('hidden');
+      return;
+    }
+
+    // Simulate send
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    setTimeout(() => {
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        Send My Request`;
+      successMsg.classList.remove('hidden');
+      setTimeout(() => successMsg.classList.add('hidden'), 6000);
+    }, 1200);
+  });
+</script>

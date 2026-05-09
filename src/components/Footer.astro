@@ -1,0 +1,199 @@
+---
+// Footer.astro — Premium footer
+const currentYear = new Date().getFullYear();
+
+const services = [
+  'AC Installation',
+  'AC Repair & Maintenance',
+  'Electrical Installation',
+  'Camera & CCTV Installation',
+  'Panel Upgrades',
+  'Emergency Repairs',
+];
+
+const quickLinks = [
+  { label: 'Home',     href: '/'         },
+  { label: 'About Us', href: '/about'    },
+  { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Contact',  href: '/contact'  },
+];
+---
+
+<footer style="background: var(--color-navy-dark);" class="text-white relative overflow-hidden">
+
+  <!-- Top grid pattern -->
+  <div class="absolute inset-0 pointer-events-none" style="
+    background-image: linear-gradient(rgba(245,166,35,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,166,35,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  "></div>
+
+  <!-- Gold top border -->
+  <div style="height: 3px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent);"></div>
+
+  <!-- CTA Banner -->
+  <div style="background: var(--color-navy);" class="relative">
+    <div class="container py-20">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl font-black display-font text-white mb-2">Need AC or Electrical Help? Call Now.</h3>
+          <p class="text-gray-400 text-sm">Available 24/7 for emergencies across Georgetown & surrounding areas.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="tel:+5926438882" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.11 2.38 2 2 0 012.11.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.3-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            +592 643-8882
+          </a>
+          <a href="/contact" class="btn btn-outline">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer Grid -->
+  <div class="container py-16 relative">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+      <!-- Brand Column -->
+      <div class="lg:col-span-1">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 mb-6 group">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Primo's Air Conditioning Logo">
+            <rect width="44" height="44" rx="8" fill="#F5A623"/>
+            <path d="M12 14L20 22L18 24L10 16L12 14Z" fill="#1B2A4A"/>
+            <rect x="18" y="22" width="16" height="5" rx="1" fill="#1B2A4A" transform="rotate(45 18 22)"/>
+            <rect x="8" y="12" width="8" height="5" rx="1" fill="#1B2A4A" transform="rotate(45 8 12)"/>
+            <path d="M28 8L22 20H27L21 36L32 18H27L28 8Z" fill="#1B2A4A"/>
+            <rect x="30" y="30" width="3" height="7" rx="1.5" fill="#1B2A4A"/>
+            <rect x="35" y="30" width="3" height="7" rx="1.5" fill="#1B2A4A"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block font-black text-white text-base display-font" style="line-height:1.1;">PRIMO'S</span>
+            <span class="block text-xs font-semibold tracking-wider display-font whitespace-nowrap" style="color:var(--color-gold);line-height:1.1;">AC & ELECTRICAL SERVICE</span>
+          </div>
+        </a>
+        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+          Georgetown, Guyana's trusted AC & electrical service. Licensed, insured, and committed to quality on every job.
+        </p>
+        <!-- Social Links -->
+        <div class="flex gap-3">
+          {[
+            { label: 'Facebook', href: '#', path: 'M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z' },
+            { label: 'Instagram', href: '#', path: 'M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 2h11A4.5 4.5 0 0122 6.5v11a4.5 4.5 0 01-4.5 4.5h-11A4.5 4.5 0 012 17.5v-11A4.5 4.5 0 016.5 2z' },
+            { label: 'WhatsApp', href: 'https://wa.me/5926438882', path: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' },
+          ].map(social => (
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110"
+              style="background: rgba(255,255,255,0.08); color: var(--color-gray-400);"
+              onmouseenter="this.style.background='var(--color-gold)';this.style.color='var(--color-navy-dark)'"
+              onmouseleave="this.style.background='rgba(255,255,255,0.08)';this.style.color='var(--color-gray-400)'"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={social.path}/>
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <h4 class="font-bold text-white mb-6 display-font text-sm uppercase tracking-widest" style="color: var(--color-gold);">Our Services</h4>
+        <ul class="space-y-3 list-none">
+          {services.map(service => (
+            <li>
+              <a href="/services" class="text-gray-400 hover:text-white text-sm flex items-center gap-2 transition-colors duration-200 group">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="color:var(--color-gold);" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                {service}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div>
+        <h4 class="font-bold text-white mb-6 display-font text-sm uppercase tracking-widest" style="color: var(--color-gold);">Quick Links</h4>
+        <ul class="space-y-3 list-none">
+          {quickLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-gray-400 hover:text-white text-sm flex items-center gap-2 transition-colors duration-200 group">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="color:var(--color-gold);" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h4 class="font-bold text-white mb-6 display-font text-sm uppercase tracking-widest" style="color: var(--color-gold);">Contact Us</h4>
+        <ul class="space-y-4 list-none">
+          <li>
+            <a href="tel:+5926438882" class="flex items-start gap-3 text-gray-400 hover:text-white transition-colors duration-200 text-sm group">
+              <span class="shrink-0 mt-0.5 w-8 h-8 rounded-md flex items-center justify-center" style="background: rgba(245,166,35,0.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-gold);" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.11 2.38 2 2 0 012.11.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.3-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </span>
+              <span>+592 643-8882<br/><span class="text-xs text-gray-500">24/7 Emergency Line</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:denzilprimo13@gmail.com" class="flex items-start gap-3 text-gray-400 hover:text-white transition-colors duration-200 text-sm">
+              <span class="shrink-0 mt-0.5 w-8 h-8 rounded-md flex items-center justify-center" style="background: rgba(245,166,35,0.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-gold);" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              denzilprimo13@gmail.com
+            </a>
+          </li>
+          <li>
+            <div class="flex items-start gap-3 text-gray-400 text-sm">
+              <span class="shrink-0 mt-0.5 w-8 h-8 rounded-md flex items-center justify-center" style="background: rgba(245,166,35,0.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-gold);" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <span>45 Main St, Georgetown<br/>Demerara-Mahaica, Guyana</span>
+            </div>
+          </li>
+          <li>
+            <div class="flex items-start gap-3 text-gray-400 text-sm">
+              <span class="shrink-0 mt-0.5 w-8 h-8 rounded-md flex items-center justify-center" style="background: rgba(245,166,35,0.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-gold);" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+              <span>Mon–Sat: 7AM – 6PM<br/><span style="color:var(--color-gold);">Emergency: 24/7</span></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="container py-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <p>&copy; {currentYear} Primo's Air Conditioning &amp; Electrical Service. All rights reserved. Georgetown, Guyana.</p>
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
